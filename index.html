@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment Portal - Presentation Program (21910-2006)</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+  --warning: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 28px 20px 20px;
+  background: rgba(9, 13, 22, 0.85);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+.header img {
+  height: 92px;
+  width: auto;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+.header h1 {
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+.header h2 {
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.header h3 {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 92%;
+  max-width: 1180px;
+  margin: 32px auto;
+  flex: 1;
+}
+
+/* COURSE INFO CARD */
+.course-banner {
+  background: var(--card-bg);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 20px 26px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.info-item {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+.info-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.info-value {
+  font-size: 14.5px;
+  color: var(--text-main);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* SECTION TITLES */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 26px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+/* GRID LAYOUT */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 780px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ASSESSMENT CARDS */
+.card {
+  background: var(--card-bg);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-color);
+  box-shadow: 0 12px 28px rgba(0, 229, 255, 0.18);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  white-space: nowrap;
+}
+.badge-exam {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.4);
+}
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+.card-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.meta-row span strong {
+  color: var(--accent);
+}
+
+/* LAUNCH BUTTON */
+.btn-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  background: var(--accent);
+  color: #090d16;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-launch:hover {
+  background: #7dd3fc;
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+.btn-exam {
+  background: var(--success);
+  color: #ffffff;
+}
+.btn-exam:hover {
+  background: #16a34a;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.35);
+}
+
+/* FOOTER */
+footer {
+  background: rgba(9, 13, 22, 0.95);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  margin-top: 40px;
+}
+footer strong {
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+  <h1>PRESENTATION PROGRAM — ASSESSMENT PORTAL</h1>
+  <h2>Chumphon Vocational College</h2>
+  <h3>General Education Department · Digital Business (MEP)</h3>
+</div>
+
+<div class="container">
+
+  <!-- COURSE INFORMATION -->
+  <div class="course-banner">
+    <div class="info-item">
+      <div class="info-label">Course Title & Code</div>
+      <div class="info-value">Presentation Program (21910-2006)</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Group Code / Section</div>
+      <div class="info-value">692191005 · Voc. 1/5 Digital Business (MEP)</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Schedule & Room</div>
+      <div class="info-value">Thu 10:00-12:00 & 13:00-15:00 (Room 1021)</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Instructor</div>
+      <div class="info-value">Mr. Jose Cer Gapay Bundalian</div>
+    </div>
+  </div>
+
+  <!-- QUIZZES SECTION -->
+  <div class="section-heading">Quizzes (10% Total Weight)</div>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title">Quiz 1: Basic Level</div>
+          <span class="badge">Quiz 1</span>
+        </div>
+        <p class="card-desc">Covers foundational presentation software concepts, interface tools, layouts, text formatting, visuals, charts, transitions, multimedia, delivery, and PDF export.</p>
+      </div>
+      <div>
+        <div class="meta-row">
+          <span><strong>Items:</strong> 60</span>
+          <span><strong>Time:</strong> 60 mins</span>
+          <span><strong>Weight:</strong> 2.5%</span>
+        </div>
+        <a href="presentation_program_quiz_1_connected.html" class="btn-launch">Start Basic Quiz</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title">Quiz 2: Intermediate Level</div>
+          <span class="badge">Quiz 2</span>
+        </div>
+        <p class="card-desc">Focuses on practical slide-design decisions, audience alignment, consistent formatting, chart accuracy, purposeful animations, and presenter tools.</p>
+      </div>
+      <div>
+        <div class="meta-row">
+          <span><strong>Items:</strong> 60</span>
+          <span><strong>Time:</strong> 60 mins</span>
+          <span><strong>Weight:</strong> 2.5%</span>
+        </div>
+        <a href="presentation_program_quiz_2_connected.html" class="btn-launch">Start Intermediate Quiz</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title">Quiz 3: Advanced Level</div>
+          <span class="badge">Quiz 3</span>
+        </div>
+        <p class="card-desc">Evaluates professional workflow, reusable masters and templates, complex data visualization, multimedia reliability, venue setup, and accessibility.</p>
+      </div>
+      <div>
+        <div class="meta-row">
+          <span><strong>Items:</strong> 60</span>
+          <span><strong>Time:</strong> 60 mins</span>
+          <span><strong>Weight:</strong> 2.5%</span>
+        </div>
+        <a href="presentation_program_quiz_3_connected.html" class="btn-launch">Start Advanced Quiz</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title">Quiz 4: Professional Level</div>
+          <span class="badge">Quiz 4</span>
+        </div>
+        <p class="card-desc">Assesses strategic presentation planning, corporate brand consistency, executive communication, data integrity, motion pacing, and quality assurance.</p>
+      </div>
+      <div>
+        <div class="meta-row">
+          <span><strong>Items:</strong> 60</span>
+          <span><strong>Time:</strong> 60 mins</span>
+          <span><strong>Weight:</strong> 2.5%</span>
+        </div>
+        <a href="presentation_program_quiz_4_connected.html" class="btn-launch">Start Professional Quiz</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAJOR EXAMS SECTION -->
+  <div class="section-heading">Major Examinations (50% Total Weight)</div>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title">Midterm Examination</div>
+          <span class="badge badge-exam">Midterm</span>
+        </div>
+        <p class="card-desc">Comprehensive assessment covering presentation programs, software interface, themes, typography, visual elements, tables, charts, transitions, multimedia, and exporting.</p>
+      </div>
+      <div>
+        <div class="meta-row">
+          <span><strong>Items:</strong> 60</span>
+          <span><strong>Time:</strong> 60 mins</span>
+          <span><strong>Weight:</strong> 20%</span>
+        </div>
+        <a href="midterm_presentation_program_connected.html" class="btn-launch btn-exam">Start Midterm Exam</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="card-top">
+          <div class="card-title">Final Examination</div>
+          <span class="badge badge-exam">Final</span>
+        </div>
+        <p class="card-desc">Advanced final assessment on presentation strategy, audience analysis, slide masters, information design, intellectual property, evidence-based storytelling, live delivery, and QA.</p>
+      </div>
+      <div>
+        <div class="meta-row">
+          <span><strong>Items:</strong> 60</span>
+          <span><strong>Time:</strong> 90 mins</span>
+          <span><strong>Weight:</strong> 30%</span>
+        </div>
+        <a href="final_exam_presentation_program_connected.html" class="btn-launch btn-exam">Start Final Exam</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Education Department &mdash; All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
